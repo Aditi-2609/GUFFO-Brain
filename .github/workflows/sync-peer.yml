@@ -33,8 +33,17 @@ jobs:
       - name: Connect peer repository
         env:
           PEER_SYNC_TOKEN: ${{ secrets.PEER_SYNC_TOKEN }}
-          PEER_REPO: Aditi-2609/GUFFO-Brain
+          CURRENT_REPO: ${{ github.repository }}
         run: |
+          if [ "$CURRENT_REPO" = "Sumeet0905/GUFFO-Brain" ]; then
+            PEER_REPO="Aditi-2609/GUFFO-Brain"
+          elif [ "$CURRENT_REPO" = "Aditi-2609/GUFFO-Brain" ]; then
+            PEER_REPO="Sumeet0905/GUFFO-Brain"
+          else
+            echo "Unknown repository: $CURRENT_REPO"
+            exit 1
+          fi
+
           git remote add peer \
             "https://x-access-token:${PEER_SYNC_TOKEN}@github.com/${PEER_REPO}.git"
 
