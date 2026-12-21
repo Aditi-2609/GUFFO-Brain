@@ -25,14 +25,24 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Push main to peer repository
+      - name: Configure Git
+        run: |
+          git config user.name "GUFFO-Brain Sync"
+          git config user.email "sync@users.noreply.github.com"
+
+      - name: Connect peer repository
         env:
           PEER_SYNC_TOKEN: ${{ secrets.PEER_SYNC_TOKEN }}
           PEER_REPO: Aditi-2609/GUFFO-Brain
         run: |
-          set -euo pipefail
-
           git remote add peer \
             "https://x-access-token:${PEER_SYNC_TOKEN}@github.com/${PEER_REPO}.git"
 
+      - name: Fetch and merge peer changes
+        run: |
+          git fetch peer main
+          git merge --no-edit peer/main
+
+      - name: Push synchronized history
+        run: |
           git push peer HEAD:refs/heads/main
