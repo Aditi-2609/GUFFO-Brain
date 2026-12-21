@@ -28,7 +28,7 @@ jobs:
       - name: Push main to peer repository
         env:
           PEER_SYNC_TOKEN: ${{ secrets.PEER_SYNC_TOKEN }}
-          PEER_REPO: Sumeet0905/GUFFO-Brain
+          PEER_REPO: Aditi-2609/GUFFO-Brain
         run: |
           set -euo pipefail
 
