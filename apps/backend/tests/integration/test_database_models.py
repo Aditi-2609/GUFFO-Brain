@@ -8,6 +8,7 @@ def test_all_database_models_are_registered():
         "conversations",
         "messages",
         "orders",
+        "workflows",
     }
 
     actual_tables = set(Base.metadata.tables.keys())

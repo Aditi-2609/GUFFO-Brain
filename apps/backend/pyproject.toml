@@ -24,6 +24,7 @@ dev = [
     "pytest",
     "pytest-cov",
     "ruff",
+    "httpx2",
 ]
 
 [tool.setuptools.packages.find]
@@ -42,4 +43,4 @@ target-version = "py313"
 select = ["E", "F", "I", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
-"migrations/versions/*.py" = ["E501"]
+"migrations/versions/*.py" = ["E501", "I001"]
